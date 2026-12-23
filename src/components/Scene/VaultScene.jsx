@@ -221,7 +221,7 @@ function VaultStage({
 export default function VaultScene(props) {
   return (
     <Canvas
-      shadows
+      shadows="pcf"
       dpr={[1, 2]}
       frameloop={props.activeScrollId || props.tableNoteOpen ? 'demand' : 'always'}
       camera={{ position: [0, 1.35, 8.8], fov: 44, near: 0.1, far: 50 }}

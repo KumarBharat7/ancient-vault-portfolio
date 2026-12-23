@@ -58,7 +58,7 @@ export default function AncientPreloader({ entered, onEnterVault }) {
   const dashOffset = circumference - (displayProgress / 100) * circumference;
 
   return (
-    <div className={`preloader-overlay ${entered ? 'is-exiting' : ''}`} aria-hidden={entered}>
+    <div className={`preloader-overlay ${entered ? 'is-exiting' : ''}`} inert={entered || undefined}>
       <div className="preloader-halo" />
 
       <div className="astrolabe-stage">
@@ -143,7 +143,14 @@ export default function AncientPreloader({ entered, onEnterVault }) {
         </div>
       ) : (
         <>
-          <button type="button" className="enter-vault-btn" onClick={onEnterVault}>
+          <button
+            type="button"
+            className="enter-vault-btn"
+            onClick={(e) => {
+              e.currentTarget.blur();
+              onEnterVault();
+            }}
+          >
             <img src="./assets/wax-seal.webp" alt="" className="enter-vault-seal" />
             <span>Unseal the Vault</span>
           </button>

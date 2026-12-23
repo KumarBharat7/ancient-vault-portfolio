@@ -72,9 +72,15 @@ export default function TableNoteModal({
     >
       <div
         className="table-note-scroll-stage"
-        style={{ '--note-parchment': "url('./assets/plain-parchment.webp')" }}
         onClick={(e) => e.stopPropagation()}
       >
+        <img
+          src="./assets/plain-parchment.webp"
+          alt=""
+          className="table-note-mobile-paper"
+          aria-hidden="true"
+        />
+
         {/* Same weathered parchment scroll from the table, zoomed large */}
         <img
           src="./assets/origin-portrait-scroll-ancient.webp"

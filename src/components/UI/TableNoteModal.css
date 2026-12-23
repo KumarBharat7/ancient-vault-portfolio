@@ -40,6 +40,10 @@
   }
 }
 
+.table-note-mobile-paper {
+  display: none;
+}
+
 .table-note-scroll-bg {
   position: absolute;
   inset: 0;
@@ -271,18 +275,29 @@
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    overflow-x: hidden;
     border-radius: 8px;
-    background-color: #d9b882;
-    background-image:
-      radial-gradient(circle at 50% 35%, rgba(255, 245, 218, 0.25), rgba(78, 44, 14, 0.34)),
-      var(--note-parchment);
-    background-size: cover;
+    background: linear-gradient(180deg, #dfbe89 0%, #cca266 100%);
     border: 1px solid rgba(94, 56, 20, 0.58);
     padding: 0.75rem 0.9rem 1rem;
   }
 
+  .table-note-mobile-paper {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
   .table-note-scroll-bg {
     position: relative;
+    z-index: 1;
     width: 100%;
     height: auto;
     margin-bottom: 0.35rem;
